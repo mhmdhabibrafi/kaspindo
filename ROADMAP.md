@@ -1,33 +1,40 @@
-# Roadmap KASPINDO
+# Rencana Pengembangan Produk (Product Roadmap)
+**KASPINDO — Kasir Pintar Indonesia**
 
-Dokumen ini menjelaskan rencana pengembangan KASPINDO dalam beberapa tahap ke depan. Roadmap bersifat tentatif dan dapat berubah sesuai masukan komunitas dan kebutuhan pengguna.
+Dokumen ini menguraikan tahapan rilis dan peta jalan pengembangan fungsionalitas sistem **KASPINDO (Kasir Pintar Indonesia)** yang dirancang oleh **Muhammad Habib Rafi**.
 
-## Versi 1.x (Stabil)
+---
 
-- Pembuatan dokumentasi lengkap (README, CONTRIBUTING, SECURITY, dll).
-- Penambahan screenshot dan video demo di dokumentasi.
-- Rilis v1.0 dengan fitur kasir dasar, shift, inventori, loyalitas, refund, laporan, dan notifikasi.
-- Implementasi backup otomatis dan perbaikan bug dasar.
-- Penyiapan contoh data (seed) untuk demo aplikasi.
-- Penggunaan lisensi open-source (MIT License).
+## 🎯 Visi Pengembangan
+Menyediakan solusi kasir mandiri (*single-store*) yang andal, cepat, elegan, dan berstandar *enterprise* untuk pelaku usaha retail dan UMKM di Indonesia, dengan fokus pada kemandirian operasional, efisiensi waktu transaksi, dan akurasi pelaporan keuangan.
 
-## Versi 2.x (Peningkatan Fitur)
+---
 
-- Penambahan modul multi-user dengan peran (kasir, admin, pemilik toko).
-- Integrasi pembayaran digital (QRIS, e-wallet) secara opsional.
-- Dukungan barcode scanner perangkat keras.
-- Modul manajemen pelanggan dengan histori pembelian.
-- Dashboard analitik penjualan lebih lengkap dengan grafik.
-- Peningkatan keamanan (CSRF, XSS, SQL injection) dan audit trail.
-- Dukungan Docker untuk deployment lebih mudah.
+## 🚀 Tahapan Rilis
 
-## Versi 3.x (Ekspansi & AI)
+### Fase 1: Fondasi Sistem & Operasional Inti (Rilis Saat Ini - v1.2.0)
+- [x] **Arsitektur POS Mandiri**: Penyederhanaan sistem menjadi toko tunggal (*single-store*) berkinerja tinggi tanpa ketergantungan multi-tenant.
+- [x] **Terminal Transaksi Cepat**: Keranjang kasir interaktif dengan kalkulasi kembalian otomatis dan cetak struk 58mm/80mm.
+- [x] **Manajemen Shift & Rekonsiliasi Kas**: Buka/tutup shift kasir dengan pencatatan selisih kas fisik vs sistem.
+- [x] **Katalog & Stok Opname**: Manajemen inventori multi-kategori dan peringatan dini stok menipis.
+- [x] **Keamanan Sistem**: Proteksi CSRF, enkripsi kata sandi Bcrypt, rate limiting, dan Prepared Statement PDO MySQL.
+- [x] **Redesain Antarmuka Modern**: Navigasi minimalis, tata letak seimbang, dan halaman login *borderless* yang bersih.
 
-- Integrasi modul AI untuk rekomendasi produk dan prediksi stok.
-- Sinkronisasi dengan marketplace (Tokopedia, Shopee) untuk impor/ekspor pesanan.
-- Penyempurnaan web responsif dan PWA untuk kasir dan monitoring di ponsel.
-- Internationalization (i18n) untuk bahasa Inggris dan lainnya.
-- Plugin atau integrasi ke akuntansi pihak ketiga.
-- Peningkatan performa untuk instalasi skala menengah ke atas.
+### Fase 2: Integrasi Perangkat Keras & Analitik Lanjutan (v1.5.0)
+- [ ] **Dukungan Barcode Scanner Fisik**: Optimalisasi pemindaian barcode USB / Bluetooth secara *plug-and-play* pada terminal kasir.
+- [ ] **Laci Uang Otomatis (*Cash Drawer Trigger*)**: Pengiriman sinyal RJ11/ESC-POS untuk membuka laci kasir saat transaksi tunai selesai.
+- [ ] **Grafik Analitik Interaktif**: Visualisasi tren penjualan mingguan/bulanan dan perbandingan jam ramai toko (*peak hours*).
+- [ ] **Pemberitahuan Otomatis Telegram**: Laporan rekap kas harian terkirim langsung ke akun Telegram pemilik toko setiap penutupan toko.
 
-Silakan ajukan issue atau pull request jika Anda memiliki ide atau ingin berkontribusi terhadap roadmap ini.
+### Fase 3: Peningkatan Layanan & Skalabilitas (v2.0.0)
+- [ ] **Integrasi Pembayaran Digital Dinamis**: Pembuatan QRIS statis/dinamis yang tertera langsung pada layar kasir dan struk pembayaran.
+- [ ] **Modul Program Loyalitas & Member VIP**: Skema diskon berjenjang dan akumulasi poin belanja bagi pelanggan setia toko.
+- [ ] **Penyempurnaan PWA Luring Terbatas**: Caching katalog lokal untuk melihat data produk saat jaringan terputus sementara.
+- [ ] **Modul Pencadangan Cloud Terjadwal**: Otomatisasi pengunggahan file backup basis data terenkripsi ke media penyimpanan aman.
+
+---
+
+## 👤 Pengembang
+
+- **Penanggung Jawab & Pengembang**: **Muhammad Habib Rafi** ([@mhmdhabibrafi](https://github.com/mhmdhabibrafi))
+- **Lisensi**: Proprietary Software — © 2026 Muhammad Habib Rafi. All rights reserved.
