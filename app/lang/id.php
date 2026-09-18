@@ -81,7 +81,7 @@ return [
     'role.bos' => 'bos',
     'role.karyawan' => 'karyawan',
 
-    'app.footer_version' => 'Kaspindo versi 1.1.10',
+    'app.footer_version' => 'KASPINDO v1.0.0',
     'support.whatsapp_title' => 'Chat Support Admin',
     'support.whatsapp_label' => 'Support',
 
