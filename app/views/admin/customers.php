@@ -21,7 +21,7 @@ require_once __DIR__ . '/nav.php';
     <div class="kp-sheet-toolbar">
         <div>
             <h2 class="kp-page-title">Member Pelanggan</h2>
-            <p class="kp-page-subtitle"><?php echo $isAdmin ? 'Kelola basis pelanggan, poin loyalitas, dan histori belanja dalam format tabel yang rapi.' : 'Mode lihat saja untuk ringkasan member outlet.'; ?></p>
+            <p class="kp-page-subtitle"><?php echo $isAdmin ? 'Kelola kontak pelanggan, poin loyalitas, dan riwayat belanja.' : 'Lihat ringkasan pelanggan dan poin loyalitas toko.'; ?></p>
         </div>
         <?php if ($isAdmin): ?>
             <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modalCustomerCreate">

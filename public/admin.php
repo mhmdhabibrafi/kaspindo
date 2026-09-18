@@ -14,7 +14,7 @@ require_once __DIR__ . '/../app/models/Product.php';
 require_once __DIR__ . '/../app/models/User.php';
 require_once __DIR__ . '/../app/models/Customer.php';
 
-require_role(['admin', 'bos']);
+require_role(['admin', 'bos', 'superadmin']);
 
 $currentUser = current_user() ?? [];
 if (($currentUser['role'] ?? '') === 'bos') {

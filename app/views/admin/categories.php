@@ -22,7 +22,7 @@ $reopenCreateModal = $isCreatePost && !empty($errors);
 <section class="card p-0 mb-6">
     <div class="kp-sheet-toolbar">
         <div>
-            <h2 class="kp-page-title">Master Kategori</h2>
+            <h2 class="kp-page-title">Kategori Produk</h2>
             <p class="kp-page-subtitle">Rapikan pengelompokan produk agar input kasir dan pelaporan lebih konsisten.</p>
         </div>
         <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modalCategoryCreate">
@@ -86,7 +86,7 @@ $reopenCreateModal = $isCreatePost && !empty($errors);
     <div class="card-header">
         <div>
             <h3 class="card-title">Daftar Kategori</h3>
-            <p class="text-sm text-muted mb-0">Tabel formal untuk menjaga struktur katalog produk tetap rapi.</p>
+            <p class="text-sm text-muted mb-0">Kelompokkan produk agar lebih mudah ditemukan di kasir.</p>
         </div>
         <?php if (($categorySummary['visible_total'] ?? 0) !== ($categorySummary['all_total'] ?? 0)): ?>
             <span class="badge badge-neutral">Menampilkan <?php echo e((string) ($categorySummary['visible_total'] ?? 0)); ?> dari <?php echo e((string) ($categorySummary['all_total'] ?? 0)); ?> kategori</span>

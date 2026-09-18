@@ -64,7 +64,7 @@ require_once __DIR__ . '/../layouts/header.php';
         <span class="input-group-text bg-white border-0">
             <span class="material-icons-outlined">search</span>
         </span>
-        <input type="text" id="productSearch" class="form-control border-0" placeholder="Cari nama / scan SKU lalu Enter..." data-testid="product-search">
+        <input type="search" id="productSearch" class="form-control border-0" placeholder="Cari nama atau pindai SKU…" aria-label="Cari produk berdasarkan nama atau SKU" autocomplete="off" data-testid="product-search">
     </div>
 </div>
 
@@ -80,14 +80,15 @@ require_once __DIR__ . '/../layouts/header.php';
 </div>
 
 <div class="d-flex flex-wrap gap-2 mb-4" id="categoryChips">
-    <button type="button" class="kp-chip active" data-category="all">Semua</button>
+    <button type="button" class="kp-chip active" data-category="all" aria-pressed="true">Semua</button>
     <?php foreach ($categories as $category): ?>
-        <button type="button" class="kp-chip" data-category="<?php echo (int) $category['id']; ?>">
+        <button type="button" class="kp-chip" data-category="<?php echo (int) $category['id']; ?>" aria-pressed="false">
             <?php echo e($category['name']); ?>
         </button>
     <?php endforeach; ?>
 </div>
 
+<p id="catalogStatus" class="kp-catalog-status" role="status"></p>
 <form method="POST" enctype="multipart/form-data" id="posForm">
     <?php echo csrf_field(); ?>
     <input type="hidden" name="checkout_token" value="<?php echo e($checkoutToken); ?>">
@@ -112,7 +113,11 @@ require_once __DIR__ . '/../layouts/header.php';
         >
             <div class="mb-3">
                 <div class="w-full aspect-square rounded-xl bg-slate-50 flex items-center justify-center text-slate-300 group-hover:bg-emerald-50 group-hover:text-emerald-500 transition-colors">
-                    <span class="material-icons-outlined text-4xl">local_cafe</span>
+                    <?php if (!empty($product['product_image'])): ?>
+                        <img src="<?php echo e(base_url((string) $product['product_image'])); ?>" alt="<?php echo e($product['name']); ?>" loading="lazy">
+                    <?php else: ?>
+                        <span class="material-icons-outlined text-4xl" aria-hidden="true">inventory_2</span>
+                    <?php endif; ?>
                 </div>
             </div>
 
@@ -139,6 +144,12 @@ require_once __DIR__ . '/../layouts/header.php';
             <input type="hidden" name="items[<?php echo (int) $product['id']; ?>]" id="qty-input-<?php echo (int) $product['id']; ?>" value="0" data-price="<?php echo e((string) $product['price']); ?>">
         </div>
     <?php endforeach; ?>
+        <div id="catalogEmpty" class="kp-empty-state" hidden>
+            <span class="material-icons-outlined" aria-hidden="true">search_off</span>
+            <h3><?php echo empty($products) ? 'Belum ada produk untuk dijual' : 'Produk tidak ditemukan'; ?></h3>
+            <p><?php echo empty($products) ? 'Tambahkan produk aktif melalui menu Produk untuk mulai bertransaksi.' : 'Coba nama atau SKU lain, atau tampilkan semua kategori.'; ?></p>
+            <?php if (!empty($products)): ?><button type="button" class="btn kp-btn-ghost" id="resetProductSearch">Reset pencarian</button><?php endif; ?>
+        </div>
     </div>
 
     <div class="offcanvas offcanvas-bottom kp-offcanvas" tabindex="-1" id="cartPanel">
@@ -1029,17 +1040,33 @@ require_once __DIR__ . '/../layouts/header.php';
         const activeChip = document.querySelector('#categoryChips .kp-chip.active');
         const selectedCategory = activeChip ? activeChip.dataset.category : 'all';
 
+        let visibleCount = 0;
         productCards.forEach((card) => {
             const name = card.dataset.name || '';
             const sku = card.dataset.sku || '';
             const category = card.dataset.category || 'all';
             const matchCategory = selectedCategory === 'all' || selectedCategory === category;
             const matchName = name.includes(keyword) || sku.includes(keyword);
-            card.style.display = matchCategory && matchName ? 'block' : 'none';
+            card.hidden = !(matchCategory && matchName);
+            if (!card.hidden) visibleCount++;
         });
+        document.getElementById('catalogEmpty').hidden = visibleCount > 0;
+        document.getElementById('catalogStatus').textContent = `${visibleCount} dari ${productCards.length} produk`;
+        categoryChips.forEach((chip) => chip.setAttribute('aria-pressed', String(chip.classList.contains('active'))));
     };
 
+    document.getElementById('resetProductSearch')?.addEventListener('click', () => {
+        searchInput.value = '';
+        categoryChips.forEach((chip) => chip.classList.toggle('active', chip.dataset.category === 'all'));
+        filterProducts();
+        searchInput.focus();
+    });
+
     qtyButtons.forEach((button) => {
+        const card = button.closest('.kp-product-card');
+        const productName = card.querySelector('.kp-product-name').textContent.trim();
+        button.setAttribute('aria-label', `${button.dataset.action === 'plus' ? 'Tambah' : 'Kurangi'} ${productName}`);
+        card.classList.toggle('is-unavailable', card.dataset.stockTracked === '1' && Number(card.dataset.stock) <= 0);
         button.addEventListener('click', () => {
             const productId = button.dataset.id;
             const action = button.dataset.action;
@@ -1429,7 +1456,7 @@ require_once __DIR__ . '/../layouts/header.php';
 
     document.addEventListener('keydown', (event) => {
         const tag = event.target.tagName.toLowerCase();
-        if (['input', 'textarea', 'select'].includes(tag)) {
+        if (['input', 'textarea', 'select', 'button', 'a'].includes(tag) || event.target.isContentEditable || event.ctrlKey || event.altKey || event.metaKey || document.querySelector('.modal.show, .offcanvas.show')) {
             return;
         }
         if (event.key === '+' && activeProductId) {

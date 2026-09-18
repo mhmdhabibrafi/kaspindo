@@ -33,7 +33,7 @@ require_once __DIR__ . '/nav.php';
         <div class="text-sm text-slate-500 mt-2">Total referensi: <?php echo e((string) ($inventorySummary['all_total'] ?? 0)); ?> produk.</div>
     </div>
     <div class="card p-5">
-        <div class="text-xs font-bold uppercase tracking-[0.16em] text-slate-400 mb-2">Ditrack</div>
+        <div class="text-xs font-bold uppercase tracking-[0.16em] text-slate-400 mb-2">Stok Dipantau</div>
         <div class="text-3xl font-black tracking-tight text-slate-900"><?php echo e((string) ($inventorySummary['tracked_total'] ?? 0)); ?></div>
         <div class="text-sm text-slate-500 mt-2">Stok dicatat otomatis di inventori.</div>
     </div>
@@ -61,7 +61,7 @@ require_once __DIR__ . '/nav.php';
                 <option value="all" <?php echo (($inventoryFilters['stock_status'] ?? 'all') === 'all') ? 'selected' : ''; ?>>Semua kondisi</option>
                 <option value="critical" <?php echo (($inventoryFilters['stock_status'] ?? '') === 'critical') ? 'selected' : ''; ?>>Kritis</option>
                 <option value="out" <?php echo (($inventoryFilters['stock_status'] ?? '') === 'out') ? 'selected' : ''; ?>>Habis</option>
-                <option value="tracked" <?php echo (($inventoryFilters['stock_status'] ?? '') === 'tracked') ? 'selected' : ''; ?>>Ditrack</option>
+                <option value="tracked" <?php echo (($inventoryFilters['stock_status'] ?? '') === 'tracked') ? 'selected' : ''; ?>>Stok dipantau</option>
                 <option value="untracked" <?php echo (($inventoryFilters['stock_status'] ?? '') === 'untracked') ? 'selected' : ''; ?>>Manual</option>
             </select>
         </div>

@@ -39,7 +39,7 @@ async function login(page, role) {
   await page.locator('input[name="username"]').fill(credential.username);
   await page.locator('input[name="password"]').fill(credential.password);
   await page.locator('button[type="submit"]').click();
-  await page.waitForLoadState('networkidle');
+  await page.waitForLoadState('domcontentloaded');
   await expect(page.locator('input[name="password"]')).toHaveCount(0);
 }
 
@@ -54,12 +54,12 @@ async function ensureShiftOpen(page) {
     await openButton.click();
     await page.waitForLoadState('networkidle');
   }
-  await expect(page.getByText(/Shift aktif/i)).toBeVisible();
+  await expect(page.getByText('Shift aktif', { exact: true })).toBeVisible();
 }
 
 test.describe('public pages', () => {
   test('registration form is clear and not promotional', async ({ page }) => {
-    await page.goto(appUrl('daftar-mitra'));
+    await page.goto(appUrl('store_register.php'));
 
     await expect(page).toHaveTitle(/Pendaftaran Toko KASPINDO/i);
     await expect(page.getByRole('heading', { name: 'Pendaftaran Toko' })).toBeVisible();
@@ -125,14 +125,14 @@ test.describe('operational flows', () => {
     await page.getByTestId('pay-button').click();
     await page.getByTestId('confirm-pay-button').click();
     await page.waitForLoadState('networkidle');
-    await expect(page.getByText(/Transaksi|Print Struk|berhasil/i).first()).toBeVisible();
+    await expect(page.locator('.alert-success')).toContainText(/berhasil|Transaksi/i);
 
     await page.goto(appUrl('shift.php'));
     const closeButton = page.getByTestId('shift-close-submit').first();
     await expect(closeButton).toBeVisible();
     await closeButton.click();
     await page.waitForLoadState('networkidle');
-    await expect(page.getByText(/Shift belum aktif|berhasil|Riwayat Shift/i).first()).toBeVisible();
+    await expect(page.getByText('Shift belum aktif', { exact: true })).toBeVisible();
   });
 });
 

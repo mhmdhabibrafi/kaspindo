@@ -95,7 +95,7 @@ function role_redirect(string $role): string
 {
     switch ($role) {
         case 'superadmin':
-            return base_url('superadmin_store_requests.php?focus=overview');
+            return base_url('admin.php');
         case 'admin':
             return base_url('admin.php');
         case 'bos':

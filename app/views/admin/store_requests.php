@@ -339,10 +339,10 @@ $healthBadge = static function (string $healthLevel): string {
         <div>
             <div class="sa-eyebrow">
                 <i data-lucide="shield-check" class="w-4 h-4"></i>
-                Superadmin Command Center
+                Pengelolaan platform
             </div>
             <h2 class="sa-hero-title">Panel Super Admin</h2>
-            <p class="sa-hero-copy">Kelola onboarding mitra, referral resmi, lifecycle toko, custom domain, maintenance, audit, dan kesehatan sistem KASPINDO dari satu pusat kontrol.</p>
+            <p class="sa-hero-copy">Tinjau pengajuan mitra, kelola toko dan referral, serta pantau kondisi sistem KASPINDO.</p>
         </div>
         <div class="sa-hero-actions">
             <div class="sa-stat-strip">
@@ -365,7 +365,7 @@ $healthBadge = static function (string $healthLevel): string {
     <nav class="sa-tabs" aria-label="Navigasi panel super admin">
         <?php foreach ($navItems as $key => $label): ?>
             <?php $activeTab = $focusSection === $key; ?>
-            <a class="sa-tab <?php echo $activeTab ? 'active' : ''; ?>" href="<?php echo e(base_url('superadmin_store_requests.php?focus=' . $key)); ?>">
+            <a class="sa-tab <?php echo $activeTab ? 'active' : ''; ?>" <?php echo $activeTab ? 'aria-current="page"' : ''; ?> href="<?php echo e(base_url('superadmin_store_requests.php?focus=' . $key)); ?>">
                 <span class="sa-tab-icon">
                     <i data-lucide="<?php echo e($navIcons[$key] ?? 'circle'); ?>" class="w-5 h-5"></i>
                 </span>
@@ -385,8 +385,8 @@ $healthBadge = static function (string $healthLevel): string {
                         <i data-lucide="layout-dashboard" class="w-4 h-4"></i> Ringkasan Operasional
                     </div>
                     <div>
-                        <h3 class="text-2xl font-bold text-slate-900 mb-2">Kontrol super admin yang lebih rapi dan mudah dipantau.</h3>
-                        <p class="text-slate-600 mb-6">Kelola onboarding toko, referral resmi, dan review harian lewat section yang terpisah, tanpa blok hero besar yang terlalu berat dilihat.</p>
+                        <h3 class="text-2xl font-bold text-slate-900 mb-2">Kondisi platform hari ini</h3>
+                        <p class="text-slate-600 mb-6">Pantau toko aktif, pengajuan masuk, dan referral yang masih tersedia. Dahulukan pengajuan yang menunggu review.</p>
                     </div>
 
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">

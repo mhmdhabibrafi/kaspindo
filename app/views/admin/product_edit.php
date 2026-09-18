@@ -27,7 +27,7 @@ $currentImageUrl = $currentImagePath !== '' ? base_url($currentImagePath) : '';
 
 <div class="card p-6 max-w-4xl mx-auto">
     <div class="flex items-center gap-3 mb-6">
-        <a href="<?php echo e(base_url('admin_products.php')); ?>" class="btn btn-secondary w-10 h-10 p-0 flex items-center justify-center rounded-xl text-slate-500 hover:text-slate-900">
+        <a href="<?php echo e(base_url('admin_products.php')); ?>" aria-label="Kembali ke daftar produk" class="btn btn-secondary w-10 h-10 p-0 flex items-center justify-center rounded-xl text-slate-500 hover:text-slate-900">
             <i data-lucide="arrow-left" class="w-5 h-5"></i>
         </a>
         <h2 class="card-title text-xl m-0">Edit Produk</h2>

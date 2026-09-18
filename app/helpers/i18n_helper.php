@@ -6,12 +6,12 @@ require_once __DIR__ . '/auth_helper.php';
 
 function i18n_supported_langs(): array
 {
-    return ['en'];
+    return ['id'];
 }
 
 function i18n_default_lang(): string
 {
-    return 'en';
+    return 'id';
 }
 
 function i18n_is_supported(string $lang): bool
@@ -21,7 +21,7 @@ function i18n_is_supported(string $lang): bool
 
 function i18n_set_lang(string $lang): string
 {
-    $lang = 'en';
+    $lang = 'id';
     start_session();
     $_SESSION['app_lang'] = $lang;
     return $lang;
@@ -30,8 +30,8 @@ function i18n_set_lang(string $lang): string
 function i18n_current_lang(): string
 {
     start_session();
-    $_SESSION['app_lang'] = 'en';
-    return 'en';
+    $_SESSION['app_lang'] = 'id';
+    return 'id';
 }
 
 function i18n_dict(string $lang): array

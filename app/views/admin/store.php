@@ -62,9 +62,9 @@ $completionLabels = [
             <p class="text-sm text-muted mb-0">Lengkapi identitas outlet agar struk, PDF laporan, dan area operasional terasa rapi, terpercaya, dan siap dipakai live.</p>
 
             <div class="store-hero-tags mt-4">
-                <span class="badge <?php echo e($statusBadge); ?> gap-1.5 px-3 py-2">
+                <span class="badge badge-success gap-1.5 px-3 py-2">
                     <i data-lucide="store" class="w-4 h-4"></i>
-                    <?php echo e($statusLabel); ?>
+                    Toko Aktif
                 </span>
                 <span class="badge badge-neutral gap-1.5 px-3 py-2">
                     <i data-lucide="clock-3" class="w-4 h-4"></i>
@@ -365,37 +365,42 @@ $completionLabels = [
                 </div>
             </div>
         </div>
+    </div>
+</div>
 
-        <div class="card p-6">
-            <div class="text-xs font-bold text-muted uppercase tracking-wide mb-2">Checklist Profesional</div>
-            <div class="text-base font-bold text-slate-900 mb-1">Status kelengkapan profil outlet</div>
-            <p class="text-sm text-muted mb-4">Gunakan checklist ini untuk memastikan profil toko terasa meyakinkan saat dipakai live.</p>
+<!-- Baris Bawah Mengisi Kanan Kiri Seimbang -->
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-6">
+    <!-- Sisi Kiri: Checklist Profesional -->
+    <div class="card p-6">
+        <div class="text-xs font-bold text-muted uppercase tracking-wide mb-2">Checklist Kelengkapan</div>
+        <div class="text-base font-bold text-slate-900 mb-1">Status kelengkapan profil outlet</div>
+        <p class="text-sm text-muted mb-4">Pastikan data outlet terisi lengkap untuk operasional dan cetak struk kasir.</p>
 
-            <div class="space-y-3">
-                <?php foreach ($completionLabels as $checkKey => $checkLabel): ?>
-                    <?php $isDone = !empty($completionChecks[$checkKey]); ?>
-                    <div class="flex gap-3 items-center p-3 rounded-xl border border-border bg-white">
-                        <div class="w-8 h-8 rounded-lg flex items-center justify-center shrink-0 <?php echo $isDone ? 'bg-emerald-100 text-emerald-700' : 'bg-slate-100 text-slate-500'; ?>">
-                            <i data-lucide="<?php echo $isDone ? 'check' : 'clock'; ?>" class="w-4 h-4"></i>
-                        </div>
-                        <div>
-                            <div class="font-bold text-sm text-slate-900"><?php echo e($checkLabel); ?></div>
-                            <div class="text-xs text-muted"><?php echo $isDone ? 'Sudah siap tampil.' : 'Masih perlu dilengkapi.'; ?></div>
-                        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <?php foreach ($completionLabels as $checkKey => $checkLabel): ?>
+                <?php $isDone = !empty($completionChecks[$checkKey]); ?>
+                <div class="flex gap-3 items-center p-3 rounded-xl border border-border bg-white shadow-xs">
+                    <div class="w-8 h-8 rounded-lg flex items-center justify-center shrink-0 <?php echo $isDone ? 'bg-emerald-100 text-emerald-700' : 'bg-slate-100 text-slate-400'; ?>">
+                        <i data-lucide="<?php echo $isDone ? 'check' : 'clock'; ?>" class="w-4 h-4"></i>
                     </div>
-                <?php endforeach; ?>
-            </div>
+                    <div class="min-w-0">
+                        <div class="font-bold text-sm text-slate-900 truncate"><?php echo e($checkLabel); ?></div>
+                        <div class="text-xs text-muted"><?php echo $isDone ? 'Sudah terisi' : 'Belum diisi'; ?></div>
+                    </div>
+                </div>
+            <?php endforeach; ?>
         </div>
+    </div>
 
-        <div class="card p-6 bg-slate-50 border border-border">
-            <div class="text-xs font-bold text-muted uppercase tracking-wide mb-2">Catatan Penggunaan</div>
-            <div class="text-base font-bold text-slate-900 mb-2">Di mana data toko ini akan dipakai</div>
-            <ul class="text-sm text-slate-600 space-y-2 pl-4 list-disc marker:text-slate-400">
-                <li>Nama outlet, alamat, dan kontak memperkuat identitas bisnis pada struk dan PDF.</li>
-                <li>Jam operasional, kanal digital, dan Google Maps membantu outlet terasa lebih siap dan terpercaya.</li>
-                <li>Footer struk sebaiknya dipakai untuk ucapan singkat yang konsisten dengan nada brand outlet Anda.</li>
-            </ul>
-        </div>
+    <!-- Sisi Kanan: Catatan Penggunaan -->
+    <div class="card p-6 bg-slate-50 border border-border flex flex-col justify-center">
+        <div class="text-xs font-bold text-muted uppercase tracking-wide mb-2">Catatan Penggunaan</div>
+        <div class="text-base font-bold text-slate-900 mb-3">Di mana data toko ini akan dipakai</div>
+        <ul class="text-sm text-slate-600 space-y-3 pl-4 list-disc marker:text-emerald-600">
+            <li><strong>Struk & Laporan Kasir:</strong> Nama outlet, alamat lengkap, dan nomor telepon langsung memperkuat identitas resmi bisnis pada struk belanja kasir dan berkas PDF laporan.</li>
+            <li><strong>Kepercayaan Pelanggan:</strong> Jam operasional, kanal media sosial, dan tautan Google Maps membantu outlet terasa lebih siap, terpercaya, dan mudah dijangkau pelanggan.</li>
+            <li><strong>Pesan Footer Struk:</strong> Footer struk dapat disesuaikan untuk ucapan terima kasih hangat, informasi akun medsos, atau pengumuman promo toko yang sedang berlangsung.</li>
+        </ul>
     </div>
 </div>
 

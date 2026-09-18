@@ -21,7 +21,7 @@ require_once __DIR__ . '/nav.php';
     <div class="kp-sheet-toolbar">
         <div>
             <h2 class="kp-page-title">Audit Transaksi</h2>
-            <p class="kp-page-subtitle">Monitor transaksi kasir dengan tabel yang lebih formal dan aksi penghapusan yang lebih terkontrol.</p>
+            <p class="kp-page-subtitle">Telusuri penjualan berdasarkan tanggal, kasir, atau metode pembayaran.</p>
         </div>
     </div>
 </section>

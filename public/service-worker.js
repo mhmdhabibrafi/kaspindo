@@ -1,4 +1,4 @@
-const CACHE_NAME = 'kp-pwa-v3';
+const CACHE_NAME = 'kp-pwa-v4';
 const BASE_PATH = self.location.pathname.replace(/service-worker\.js$/, '');
 const CORE_ASSETS = [
   `${BASE_PATH}manifest.webmanifest`,

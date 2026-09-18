@@ -168,11 +168,17 @@ function store_info_sanitize(array $input, bool $touchUpdatedAt): array
     ];
 }
 
-function store_info_current_store_id(): ?int
+function store_info_current_store_id(): int
 {
     $user = current_user();
     $storeId = (int) ($user['store_id'] ?? 0);
-    return $storeId > 0 ? $storeId : null;
+    if ($storeId > 0) {
+        return $storeId;
+    }
+    if (function_exists('tenant_default_store_id')) {
+        return tenant_default_store_id();
+    }
+    return 1;
 }
 
 function store_info_find_store_record(int $storeId): ?array

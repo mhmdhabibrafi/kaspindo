@@ -14,15 +14,8 @@ require_once __DIR__ . '/../models/User.php';
 $errors = [];
 $oldUsername = '';
 $maintenanceConfig = maintenance_get_config();
-$blockedReason = trim((string) ($_GET['blocked'] ?? ''));
 
 ensure_update_schema();
-
-if ($_SERVER['REQUEST_METHOD'] !== 'POST' && $blockedReason === 'store_access') {
-    $errors[] = 'Akses toko Anda sedang dibatasi oleh super admin. Hubungi super admin untuk membuka akses lagi.';
-} elseif ($_SERVER['REQUEST_METHOD'] !== 'POST' && $blockedReason === 'domain_access') {
-    $errors[] = 'Akun Anda tidak sesuai dengan domain toko yang sedang dibuka.';
-}
 
 $formAction = (string) ($_POST['form_action'] ?? 'login');
 
@@ -96,44 +89,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $formAction === 'login') {
                 security_log('login_blocked_maintenance', ['username' => $oldUsername]);
                 audit_log('login_blocked_maintenance', ['username' => $oldUsername]);
             } else {
-                $domainIssue = store_domain_access_issue($pdo, [
-                    'role' => (string) ($user['role_name'] ?? ''),
-                    'store_id' => isset($user['store_id']) ? (int) $user['store_id'] : 0,
-                ]);
-                if ($domainIssue !== null) {
-                    $errors[] = (string) ($domainIssue['message'] ?? 'Akun tidak sesuai dengan domain toko ini.');
-                    login_rate_limit_record($rateKey, false);
-                    security_log('login_blocked_domain_access', [
-                        'username' => $oldUsername,
-                        'reason' => (string) ($domainIssue['code'] ?? 'domain_access'),
-                        'host' => store_domain_current_host(),
-                    ]);
-                    audit_log('login_blocked_domain_access', [
-                        'username' => $oldUsername,
-                        'reason' => (string) ($domainIssue['code'] ?? 'domain_access'),
-                        'host' => store_domain_current_host(),
-                    ]);
-                    return;
-                }
-
-                $storeAccessIssue = store_registration_access_issue($pdo, [
-                    'role' => (string) ($user['role_name'] ?? ''),
-                    'store_id' => isset($user['store_id']) ? (int) $user['store_id'] : 0,
-                ]);
-                if ($storeAccessIssue !== null) {
-                    $errors[] = (string) ($storeAccessIssue['message'] ?? 'Akses toko sedang dibatasi.');
-                    login_rate_limit_record($rateKey, false);
-                    security_log('login_blocked_store_access', [
-                        'username' => $oldUsername,
-                        'reason' => (string) ($storeAccessIssue['code'] ?? 'store_access'),
-                    ]);
-                    audit_log('login_blocked_store_access', [
-                        'username' => $oldUsername,
-                        'reason' => (string) ($storeAccessIssue['code'] ?? 'store_access'),
-                    ]);
-                    return;
-                }
-
                 if ($legacyMatched || password_needs_rehash($passwordHash, PASSWORD_DEFAULT)) {
                     User::update($pdo, (int) $user['id'], [
                         $passwordColumn => password_hash($password, PASSWORD_DEFAULT),

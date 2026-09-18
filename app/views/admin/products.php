@@ -26,8 +26,8 @@ $productTableColspan = 1 + ($categoryColumn ? 1 : 0) + 1 + ($costColumn ? 2 : 0)
 <section class="card p-0 mb-6">
     <div class="kp-sheet-toolbar">
         <div>
-            <h2 class="kp-page-title">Master Produk</h2>
-            <p class="kp-page-subtitle">Kelola katalog jual, status aktif, margin, dan kesiapan stok dalam format tabel yang lebih formal.</p>
+            <h2 class="kp-page-title">Produk</h2>
+            <p class="kp-page-subtitle">Atur harga, kategori, dan ketersediaan produk yang dijual di toko Anda.</p>
         </div>
         <?php if ($isAdmin): ?>
             <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modalProductCreate">
@@ -55,7 +55,7 @@ $productTableColspan = 1 + ($categoryColumn ? 1 : 0) + 1 + ($costColumn ? 2 : 0)
         <div class="text-sm text-slate-500 mt-2">Perlu restock segera.</div>
     </div>
     <div class="card p-5">
-        <div class="text-xs font-bold uppercase tracking-[0.16em] text-slate-400 mb-2">Tracking Inventori</div>
+        <div class="text-xs font-bold uppercase tracking-[0.16em] text-slate-400 mb-2">Stok Dipantau</div>
         <div class="text-3xl font-black tracking-tight text-slate-900"><?php echo e((string) ($productSummary['tracked_total'] ?? 0)); ?></div>
         <div class="text-sm text-slate-500 mt-2">Produk dipantau per stok aktual.</div>
     </div>
@@ -94,7 +94,7 @@ $productTableColspan = 1 + ($categoryColumn ? 1 : 0) + 1 + ($costColumn ? 2 : 0)
                 <option value="all" <?php echo (($productFilters['stock'] ?? 'all') === 'all') ? 'selected' : ''; ?>>Semua kondisi</option>
                 <option value="critical" <?php echo (($productFilters['stock'] ?? '') === 'critical') ? 'selected' : ''; ?>>Kritis</option>
                 <option value="out" <?php echo (($productFilters['stock'] ?? '') === 'out') ? 'selected' : ''; ?>>Habis</option>
-                <option value="tracked" <?php echo (($productFilters['stock'] ?? '') === 'tracked') ? 'selected' : ''; ?>>Ditrack</option>
+                <option value="tracked" <?php echo (($productFilters['stock'] ?? '') === 'tracked') ? 'selected' : ''; ?>>Stok dipantau</option>
                 <option value="untracked" <?php echo (($productFilters['stock'] ?? '') === 'untracked') ? 'selected' : ''; ?>>Manual</option>
             </select>
         </div>
@@ -115,7 +115,7 @@ $productTableColspan = 1 + ($categoryColumn ? 1 : 0) + 1 + ($costColumn ? 2 : 0)
     <div class="card-header">
         <div>
             <h3 class="card-title">Daftar Produk</h3>
-            <p class="text-sm text-muted mb-0">Tampilan tabel dirapikan untuk pengecekan harga, margin, dan stok secara cepat.</p>
+            <p class="text-sm text-muted mb-0">Periksa harga jual, margin, dan stok setiap produk.</p>
         </div>
         <?php if (($productSummary['visible_total'] ?? 0) !== ($productSummary['all_total'] ?? 0)): ?>
             <span class="badge badge-neutral">Menampilkan <?php echo e((string) ($productSummary['visible_total'] ?? 0)); ?> dari <?php echo e((string) ($productSummary['all_total'] ?? 0)); ?> produk</span>

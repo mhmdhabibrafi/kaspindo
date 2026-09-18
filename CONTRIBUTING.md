@@ -12,7 +12,7 @@ Terima kasih atas minat Anda untuk berkontribusi pada proyek ini. Kami menerima 
 
 ## Standar Kode
 
-- Ikuti standar coding PHP/Laravel yang ada.
+- Ikuti pola PHP native, PDO, dan template PHP yang sudah ada.
 - Tambahkan dokumentasi dan unit test jika diperlukan.
 - Hindari commit yang tidak terkait dengan perubahan Anda.
 

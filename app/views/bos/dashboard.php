@@ -4,7 +4,7 @@ require_once __DIR__ . '/../layouts/header.php';
 $summary = $summary ?? ['cash' => 0, 'qris' => 0];
 $paymentTotal = max(1, (float) $summary['cash'] + (float) $summary['qris']);
 $cashPct = (float) $summary['cash'] / $paymentTotal * 100;
-$qrisPct = 100 - $cashPct;
+$qrisPct = (float) $summary['qris'] / $paymentTotal * 100;
 $revenueSeries = $stats['revenue_series'] ?? [];
 $revenueValues = array_map(static fn ($row) => (float) $row['value'], $revenueSeries);
 $maxRevenue = max(1, ...$revenueValues);
@@ -144,8 +144,8 @@ $opsBusinessHours = trim((string) ($operationsSnapshot['business_hours'] ?? ''))
 
 <div class="kp-page-header">
     <div>
-        <h3 class="kp-section-title">Owner Watchlist</h3>
-        <p class="kp-section-subtitle">Lihat kesiapan toko, stok menipis, dan kondisi operasional dari sudut pandang owner.</p>
+        <h3 class="kp-section-title">Pantauan Toko</h3>
+        <p class="kp-section-subtitle">Periksa kesiapan toko, stok menipis, dan hal yang perlu ditindaklanjuti.</p>
     </div>
 </div>
 
@@ -202,7 +202,7 @@ $opsBusinessHours = trim((string) ($operationsSnapshot['business_hours'] ?? ''))
             <span class="material-icons-outlined">show_chart</span>
         </div>
         <div class="kp-line-chart">
-            <svg viewBox="0 0 <?php echo (int) $chartWidth; ?> <?php echo (int) $chartHeight; ?>" preserveAspectRatio="none">
+            <svg role="img" aria-label="Grafik tren penjualan" viewBox="0 0 <?php echo (int) $chartWidth; ?> <?php echo (int) $chartHeight; ?>" preserveAspectRatio="none">
                 <polygon class="kp-line-area" points="<?php echo e($areaPath); ?>"></polygon>
                 <polyline class="kp-line-stroke" points="<?php echo e($linePath); ?>"></polyline>
                 <?php foreach ($revenueSeries as $index => $row): ?>

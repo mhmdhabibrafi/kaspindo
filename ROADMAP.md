@@ -25,7 +25,7 @@ Dokumen ini menjelaskan rencana pengembangan KASPINDO dalam beberapa tahap ke de
 
 - Integrasi modul AI untuk rekomendasi produk dan prediksi stok.
 - Sinkronisasi dengan marketplace (Tokopedia, Shopee) untuk impor/ekspor pesanan.
-- Modul mobile app (Flutter/React Native) untuk kasir dan monitoring.
+- Penyempurnaan web responsif dan PWA untuk kasir dan monitoring di ponsel.
 - Internationalization (i18n) untuk bahasa Inggris dan lainnya.
 - Plugin atau integrasi ke akuntansi pihak ketiga.
 - Peningkatan performa untuk instalasi skala menengah ke atas.

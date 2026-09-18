@@ -8,13 +8,13 @@ require_once __DIR__ . '/../app/helpers/store_info_helper.php';
 require_once __DIR__ . '/../app/helpers/validation_helper.php';
 
 ensure_update_schema();
-require_role(['admin', 'bos']);
+require_role(['admin', 'bos', 'superadmin']);
 
 $errors = [];
 $success = '';
 $storeInfo = store_info_get();
 $currentUser = current_user();
-$isAdmin = ($currentUser['role'] ?? '') === 'admin';
+$isAdmin = in_array(($currentUser['role'] ?? ''), ['admin', 'superadmin'], true);
 
 $storeStatusMap = [
     'approved' => ['label' => 'Aktif', 'tone' => 'success'],

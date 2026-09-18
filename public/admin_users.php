@@ -11,7 +11,7 @@ require_once __DIR__ . '/../app/helpers/user_permission_helper.php';
 require_once __DIR__ . '/../app/helpers/validation_helper.php';
 require_once __DIR__ . '/../app/models/User.php';
 
-require_role(['admin', 'bos']);
+require_role(['admin', 'bos', 'superadmin']);
 
 ensure_update_schema();
 

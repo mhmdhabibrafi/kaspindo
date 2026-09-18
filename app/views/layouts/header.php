@@ -16,6 +16,7 @@ $currentLang = i18n_current_lang();
 $isAuthPage = $hideTopbar && (!$user || $forceAuthLayout);
 $styleAssetPath = dirname(__DIR__, 3) . '/public/css/style.css';
 $styleVersion = is_file($styleAssetPath) ? (string) filemtime($styleAssetPath) : '1';
+$uiVersion = (string) filemtime(dirname(__DIR__, 3) . '/public/js/ui.js');
 
 $bodyClassTokens = [];
 $existingBodyClass = trim((string) ($bodyClass ?? ''));
@@ -44,21 +45,24 @@ $bodyClass = implode(' ', array_filter($bodyClassTokens, static fn ($value): boo
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
     <link rel="icon" type="image/jpeg" href="<?php echo e(base_url('assets/images/logo.jpg')); ?>">
     <link rel="manifest" href="<?php echo e(base_url('manifest.webmanifest')); ?>">
-    <meta name="theme-color" content="#01696f">
+    <meta name="theme-color" content="#087f5b">
     <link rel="apple-touch-icon" href="<?php echo e(base_url('assets/images/logo.jpg')); ?>">
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
     <link rel="stylesheet" href="<?php echo e(base_url('css/style.css')); ?>?v=<?php echo e($styleVersion); ?>">
+    <script defer src="<?php echo e(base_url('js/ui.js')); ?>?v=<?php echo e($uiVersion); ?>"></script>
 </head>
 <body class="<?php echo e($bodyClass); ?>">
+<a class="kp-skip-link" href="#mainContent">Lewati ke konten utama</a>
+<div id="connectionNotice" class="kp-connection-notice" role="status" hidden>Koneksi terputus. Periksa koneksi sebelum menyimpan atau membayar.</div>
 
 <?php if (!$isAuthPage): ?>
 <div class="app-container">
     <?php require_once __DIR__ . '/sidebar.php'; ?>
     <div class="main-content">
         <?php require_once __DIR__ . '/navbar/topbar.php'; ?>
-        <main class="content-wrapper">
+        <main class="content-wrapper" id="mainContent" tabindex="-1">
 <?php else: ?>
 <div class="auth-container">
-    <main class="auth-main">
+    <main class="auth-main" id="mainContent" tabindex="-1">
 <?php endif; ?>

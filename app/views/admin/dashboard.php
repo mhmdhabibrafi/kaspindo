@@ -58,11 +58,11 @@ $paymentMix = $dashboard['payment_percentage'] ?? ['cash_total' => 0, 'qris_tota
         <div class="p-7 rounded-[26px] border border-emerald-100 bg-white">
             <div class="inline-flex items-center gap-2 px-3 py-2 rounded-full text-[11px] font-bold tracking-[0.18em] uppercase text-emerald-700 bg-emerald-50 border border-emerald-100 mb-5">
                 <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
-                Command Center POS
+                Ringkasan toko
             </div>
             <h2 class="kp-page-title">Dashboard Operasional</h2>
             <p class="kp-page-subtitle">
-                Pantau performa kasir, stok, produk, dan kesiapan operasional dari satu layar yang rapi dan formal.
+                Pantau penjualan, cek stok, dan lihat hal yang perlu ditindaklanjuti hari ini.
             </p>
             <div class="flex flex-wrap gap-3 mt-5">
                 <span class="badge badge-success">
@@ -216,7 +216,7 @@ $paymentMix = $dashboard['payment_percentage'] ?? ['cash_total' => 0, 'qris_tota
         </div>
         <div class="p-6 pt-0">
             <div class="kp-line-chart">
-                <svg viewBox="0 0 <?php echo (int) $chartWidth; ?> <?php echo (int) $chartHeight; ?>" preserveAspectRatio="none">
+                <svg role="img" aria-label="Grafik penjualan bersih harian" viewBox="0 0 <?php echo (int) $chartWidth; ?> <?php echo (int) $chartHeight; ?>" preserveAspectRatio="none">
                     <polygon class="kp-line-area" points="<?php echo e($areaPath); ?>"></polygon>
                     <polyline class="kp-line-stroke" points="<?php echo e($linePath); ?>"></polyline>
                     <?php foreach ($revenueSeries as $index => $row): ?>
