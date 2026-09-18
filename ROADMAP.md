@@ -12,7 +12,7 @@ Menyediakan solusi kasir mandiri (*single-store*) yang andal, cepat, elegan, dan
 
 ## 🚀 Tahapan Rilis
 
-### Fase 1: Fondasi Sistem & Operasional Inti (Rilis Saat Ini - v1.2.0)
+### Fase 1: Fondasi Sistem & Operasional Inti (Rilis Perdana - v1.0.0)
 - [x] **Arsitektur POS Mandiri**: Penyederhanaan sistem menjadi toko tunggal (*single-store*) berkinerja tinggi tanpa ketergantungan multi-tenant.
 - [x] **Terminal Transaksi Cepat**: Keranjang kasir interaktif dengan kalkulasi kembalian otomatis dan cetak struk 58mm/80mm.
 - [x] **Manajemen Shift & Rekonsiliasi Kas**: Buka/tutup shift kasir dengan pencatatan selisih kas fisik vs sistem.
@@ -34,7 +34,9 @@ Menyediakan solusi kasir mandiri (*single-store*) yang andal, cepat, elegan, dan
 
 ---
 
-## 👤 Pengembang
+## 📬 Saluran Masukan & Pelaporan Masalah
 
-- **Penanggung Jawab & Pengembang**: **Muhammad Habib Rafi** ([@mhmdhabibrafi](https://github.com/mhmdhabibrafi))
+Saran pengembangan fitur baru atau laporan kendala dapat diajukan melalui:
+- **Pelaporan Masalah**: [https://github.com/mhmdhabibrafi/kaspindo/issues](https://github.com/mhmdhabibrafi/kaspindo/issues)
+- **Pengembang**: **Muhammad Habib Rafi** ([@mhmdhabibrafi](https://github.com/mhmdhabibrafi))
 - **Lisensi**: Proprietary Software — © 2026 Muhammad Habib Rafi. All rights reserved.

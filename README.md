@@ -2,9 +2,11 @@
 **Modern, High-Performance & Secure Single-Store Point of Sale (POS) System**
 
 [![Author](https://img.shields.io/badge/Author-Muhammad%20Habib%20Rafi-087f5b?style=flat-square)](https://github.com/mhmdhabibrafi)
+[![Release](https://img.shields.io/badge/Release-v1.0.0-087f5b?style=flat-square&logo=github)](https://github.com/mhmdhabibrafi/kaspindo/releases/tag/v1.0.0)
+[![Issues](https://img.shields.io/badge/Issues-Report%20Here-2563eb?style=flat-square&logo=github)](https://github.com/mhmdhabibrafi/kaspindo/issues)
 [![PHP Version](https://img.shields.io/badge/PHP-%3E%3D%208.1-777bb4?style=flat-square&logo=php&logoColor=white)](https://www.php.net/)
 [![Database](https://img.shields.io/badge/Database-MySQL%20%2F%20MariaDB-4479a1?style=flat-square&logo=mysql&logoColor=white)](https://www.mysql.com/)
-[![Architecture](https://img.shields.io/badge/Architecture-Single--Store%20POS-056345?style=flat-square)](#arsitektur-sistem)
+[![Architecture](https://img.shields.io/badge/Architecture-Single--Store%20POS-056345?style=flat-square)](#-tentang-kaspindo)
 [![License](https://img.shields.io/badge/License-Proprietary-red?style=flat-square)](LICENSE)
 
 ---
@@ -178,6 +180,12 @@ kaspindo/
 ├── LICENSE              # Informasi lisensi hak cipta
 └── README.md            # Dokumentasi formal sistem KASPINDO
 ```
+
+## 📬 Saluran Pelaporan Masalah & Bantuan
+
+Untuk pelaporan kendala teknis, bug, atau pertanyaan implementasi sistem:
+- **Pelaporan Masalah**: [https://github.com/mhmdhabibrafi/kaspindo/issues](https://github.com/mhmdhabibrafi/kaspindo/issues)
+- **Pengembang**: **Muhammad Habib Rafi** ([@mhmdhabibrafi](https://github.com/mhmdhabibrafi))
 
 ---
 

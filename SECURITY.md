@@ -26,16 +26,15 @@ Sistem KASPINDO mengimplementasikan standar keamanan teknis berlapis:
 
 ---
 
-## 🔒 Pelaporan Kerentanan
+## 🔒 Pelaporan Masalah & Kerentanan
 
-Jika Anda menemukan potensi kerentanan keamanan teknis pada sistem ini:
+Jika Anda menemukan kendala teknis, bug, atau potensi kerentanan keamanan pada sistem ini:
 
-- Mohon untuk **tidak** mempublikasikan informasi kerentanan tersebut secara terbuka.
-- Laporkan temuan secara langsung dan tertutup kepada pengembang melalui:
+- Laporkan temuan secara resmi melalui:
+  - **Pelaporan Masalah**: [https://github.com/mhmdhabibrafi/kaspindo/issues](https://github.com/mhmdhabibrafi/kaspindo/issues)
   - **Pengembang**: **Muhammad Habib Rafi** ([@mhmdhabibrafi](https://github.com/mhmdhabibrafi))
-  - **GitHub Issue Pribadi / Direct Message**
 
-Laporan yang valid akan segera ditindaklanjuti dengan prioritas penanganan tertinggi.
+Setiap laporan yang masuk akan segera ditinjau dan ditindaklanjuti dengan prioritas penanganan terbaik.
 
 ---
 
